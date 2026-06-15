@@ -1,0 +1,662 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotasConnect - Authentic South African Kota</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <!-- Font Awesome Icons -->
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <!-- Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-color: #00008b;
+      --accent-color: #ffd700;
+      --dark-bg: rgba(0, 0, 139, 0.9);
+      --light-text: #ffffff;
+      --secondary-color: #ff6b6b;
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-image: url("Background 1.jpg");
+      background-attachment: fixed;
+      background-size: cover;
+      background-repeat: no-repeat;
+      font-family: 'Poppins', sans-serif;
+      min-height: 100vh;
+    }
+
+    body::before {
+      content: '';
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0, 0, 0, 0.3);
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    /* ========== NAVIGATION ========== */
+    .navbar-custom {
+      background: linear-gradient(90deg, var(--primary-color) 0%, rgba(0, 0, 139, 0.8) 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+      border-bottom: 3px solid var(--accent-color);
+    }
+
+    .navbar-custom .navbar-brand {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--accent-color) !important;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    }
+
+    .navbar-custom .nav-link {
+      color: var(--light-text) !important;
+      font-weight: 600;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+      position: relative;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: var(--accent-color) !important;
+    }
+
+    .navbar-custom .nav-link::after {
+      content: '';
+      position: absolute;
+      bottom: -5px;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background: var(--accent-color);
+      transition: width 0.3s ease;
+    }
+
+    .navbar-custom .nav-link:hover::after {
+      width: 100%;
+    }
+
+    .navbar-custom .nav-link.active {
+      color: var(--accent-color) !important;
+    }
+
+    .navbar-custom .nav-link.active::after {
+      width: 100%;
+    }
+
+    /* ========== HERO SECTION ========== */
+    .hero-section {
+      background: linear-gradient(135deg, rgba(0, 0, 139, 0.9) 0%, rgba(255, 215, 0, 0.1) 100%);
+      padding: 80px 20px;
+      text-align: center;
+      border-bottom: 4px solid var(--accent-color);
+      box-shadow: 0 8px 16px rgba(0, 0, 0, 0.3);
+      margin-bottom: 40px;
+    }
+
+    .hero-section h1 {
+      color: var(--light-text);
+      font-size: 3.5rem;
+      font-weight: 800;
+      letter-spacing: 3px;
+      margin-bottom: 20px;
+      text-transform: uppercase;
+      text-shadow: 3px 3px 8px rgba(0, 0, 0, 0.5);
+      animation: slideDownFade 0.8s ease;
+    }
+
+    .hero-section .tagline {
+      color: var(--accent-color);
+      font-size: 1.8rem;
+      font-weight: 700;
+      margin-bottom: 30px;
+      animation: slideUpFade 0.8s ease 0.2s both;
+    }
+
+    .hero-info {
+      display: flex;
+      justify-content: center;
+      gap: 40px;
+      flex-wrap: wrap;
+      margin-top: 20px;
+      animation: fadeIn 0.8s ease 0.4s both;
+    }
+
+    .hero-info-item {
+      color: var(--accent-color);
+      font-weight: 600;
+      font-size: 1.1rem;
+    }
+
+    .hero-info-item i {
+      margin-right: 10px;
+      font-size: 1.5rem;
+    }
+
+    /* ========== PAGE TITLE ========== */
+    .page-title {
+      color: var(--accent-color);
+      font-size: 2.8rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 50px 0 40px 0;
+      text-shadow: 2px 2px 5px rgba(0, 0, 0, 0.3);
+      position: relative;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .page-title::after {
+      content: '';
+      position: absolute;
+      bottom: -15px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 150px;
+      height: 4px;
+      background: linear-gradient(90deg, transparent, var(--accent-color), transparent);
+      border-radius: 2px;
+    }
+
+    /* ========== MENU ITEMS ========== */
+    .menu-container {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 30px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto 50px;
+    }
+
+    .menu-item {
+      background: var(--dark-bg);
+      border-radius: 15px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+      cursor: pointer;
+      border: 2px solid rgba(255, 215, 0, 0.2);
+      position: relative;
+    }
+
+    .menu-item:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 15px 35px rgba(255, 215, 0, 0.3);
+      border-color: var(--accent-color);
+    }
+
+    .menu-item img {
+      width: 100%;
+      height: 250px;
+      object-fit: cover;
+      transition: transform 0.3s ease;
+    }
+
+    .menu-item:hover img {
+      transform: scale(1.1);
+    }
+
+    .menu-item-content {
+      padding: 25px;
+      text-align: center;
+    }
+
+    .menu-item p {
+      font-size: 1.3rem;
+      color: var(--accent-color);
+      font-weight: 700;
+      margin: 0 0 15px 0;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+     .menu-price {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--accent-color), rgba(255, 215, 0, 0.8));
+      color: var(--primary-color);
+      padding: 12px 30px;
+      border-radius: 25px;
+      font-weight: 700;
+      font-size: 1rem;
+      border: 2px solid var(--accent-color);
+      box-shadow: 0 4px 10px rgba(255, 215, 0, 0.3);
+    }
+
+    .menu-description {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.9rem;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    /* ========== FEATURES SECTION ========== */
+    .features-section {
+      background: rgba(0, 0, 139, 0.8);
+      padding: 60px 20px;
+      margin: 40px 0;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3);
+    }
+
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .feature-card {
+      text-align: center;
+      padding: 30px;
+      background: rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      transition: all 0.3s ease;
+      border: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .feature-card:hover {
+      transform: translateY(-5px);
+      background: rgba(255, 215, 0, 0.1);
+      border-color: var(--accent-color);
+    }
+
+    .feature-card i {
+      font-size: 3rem;
+      color: var(--accent-color);
+      margin-bottom: 15px;
+    }
+
+    .feature-card h3 {
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 10px;
+      font-size: 1.3rem;
+    }
+
+    .feature-card p {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    /* ========== CTA BUTTONS ========== */
+    .btn-order {
+      background: linear-gradient(135deg, var(--accent-color), #ffed4e);
+      color: var(--primary-color);
+      border: none;
+      padding: 12px 30px;
+      font-weight: 700;
+      border-radius: 25px;
+      transition: all 0.3s ease;
+      font-size: 1rem;
+      box-shadow: 0 4px 12px rgba(255, 215, 0, 0.3);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .btn-order:hover {
+      transform: scale(1.05);
+      box-shadow: 0 6px 16px rgba(255, 215, 0, 0.5);
+      color: var(--primary-color);
+      text-decoration: none;
+    }
+
+    .btn-order:active {
+      transform: scale(0.98);
+    }
+
+    /* ========== FOOTER ========== */
+    footer {
+      background: var(--dark-bg);
+      color: var(--light-text);
+      padding: 40px 20px 20px;
+      border-top: 3px solid var(--accent-color);
+      margin-top: 60px;
+    }
+
+    .footer-content {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      padding-bottom: 30px;
+      border-bottom: 1px solid rgba(255, 215, 0, 0.3);
+    }
+
+    .footer-section h4 {
+      color: var(--accent-color);
+      font-weight: 700;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .footer-section p, .footer-section a {
+      color: rgba(255, 255, 255, 0.8);
+      font-size: 0.95rem;
+      line-height: 1.8;
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-section a:hover {
+      color: var(--accent-color);
+    }
+
+    .social-links {
+      display: flex;
+      gap: 15px;
+    }
+
+    .social-links a {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      background: rgba(255, 215, 0, 0.1);
+      border: 2px solid var(--accent-color);
+      border-radius: 50%;
+      color: var(--accent-color);
+      transition: all 0.3s ease;
+    }
+
+    .social-links a:hover {
+      background: var(--accent-color);
+      color: var(--primary-color);
+      transform: scale(1.1);
+    }
+
+    .footer-bottom {
+      text-align: center;
+      color: rgba(255, 255, 255, 0.7);
+      font-size: 0.9rem;
+    }
+
+    .footer-bottom p {
+      margin: 0;
+    }
+
+    /* ========== ANIMATIONS ========== */
+    @keyframes slideDownFade {
+      from {
+        opacity: 0;
+        transform: translateY(-30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes slideUpFade {
+      from {
+        opacity: 0;
+        transform: translateY(30px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes fadeIn {
+      from {
+        opacity: 0;
+      }
+      to {
+        opacity: 1;
+      }
+    }
+
+    @keyframes fadeInUp {
+      from {
+        opacity: 0;
+        transform: translateY(20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.05); }
+    }
+
+    @keyframes slideIn {
+      from {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+      to {
+        transform: translateX(0);
+        opacity: 1;
+      }
+    }
+
+    @keyframes slideOut {
+      from {
+        transform: translateX(0);
+        opacity: 1;
+      }
+      to {
+        transform: translateX(400px);
+        opacity: 0;
+      }
+    }
+
+    /* ========== RESPONSIVE ========== */
+    @media (max-width: 768px) {
+      .hero-section h1 {
+        font-size: 2.2rem;
+      }
+
+      .hero-section .tagline {
+        font-size: 1.3rem;
+      }
+
+      .hero-info {
+        gap: 20px;
+      }
+
+      .page-title {
+        font-size: 2rem;
+      }
+
+      .navbar-custom .navbar-brand {
+        font-size: 1.3rem;
+      }
+
+      .menu-container {
+        grid-template-columns: 1fr;
+        padding: 20px 10px;
+      }
+
+      .footer-content {
+        gap: 20px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- NAVIGATION BAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html">
+        <i class="fas fa-utensils"></i> KotasConnect
+      </a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link active" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="contact.html">Contact & Order</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero-section">
+    <h1><i class="fas fa-utensils"></i> Welcome to KotasConnect</h1>
+    <p class="tagline">Authentic South African Kota Experience</p>
+    <div class="hero-info">
+      <div class="hero-info-item">
+        <i class="fas fa-phone"></i>
+        <span>082 555 1234</span>
+      </div>
+      <div class="hero-info-item">
+        <i class="fas fa-clock"></i>
+        <span>Open Daily: 8AM - 8PM</span>
+      </div>
+      <div class="hero-info-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <span>Downtown Location</span>
+      </div>
+    </div>
+    <h3 id="main" style="margin-top: 20px;"></h3>
+  </section>
+
+  <!-- FEATURES SECTION -->
+  <section class="features-section">
+    <h2 class="page-title">Why Choose Us?</h2>
+    <div class="feature-grid">
+      <div class="feature-card">
+        <i class="fas fa-check-circle"></i>
+        <h3>Fresh Ingredients</h3>
+        <p>We use only the freshest ingredients prepared daily for your satisfaction.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-bolt"></i>
+        <h3>Fast Service</h3>
+        <p>Quick preparation without compromising on quality. Your food, hot and ready!</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-dollar-sign"></i>
+        <h3>Great Prices</h3>
+        <p>Best value for money in the area. Affordable meals for every budget.</p>
+      </div>
+      <div class="feature-card">
+        <i class="fas fa-smile"></i>
+        <h3>Friendly Staff</h3>
+        <p>Our team is dedicated to ensuring you have the best experience possible.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURED MENU SECTION -->
+  <section>
+    <h2 class="page-title">Featured Items</h2>
+    <div class="menu-container">
+      <div class="menu-item">
+        <img src="Kota 1.jpg" alt="Sandwich + Chips - R30" />
+        <div class="menu-item-content">
+          <p>Sandwich + Chips</p>
+          <p class="menu-description">Classic combo with fresh bread and crispy chips</p>
+          <div class="menu-price">R30</div>
+          <button class="btn btn-order mt-3" onclick="addToOrder('Sandwich + Chips', 'R30')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="Kota 2.jpg" alt="Sandwich + Chips + Egg - R40" />
+        <div class="menu-item-content">
+          <p>Sandwich + Chips + Egg</p>
+          <p class="menu-description">Delicious with a protein boost from fresh eggs</p>
+          <div class="menu-price">R40</div>
+          <button class="btn btn-order mt-3" onclick="addToOrder('Sandwich + Chips + Egg', 'R40')">Order Now</button>
+        </div>
+      </div>
+
+      <div class="menu-item">
+        <img src="Kota 3.jpg" alt="Sandwich + Chips + Russian - R50" />
+        <div class="menu-item-content">
+          <p>Sandwich + Chips + Russian</p>
+          <p class="menu-description">Premium combo with our special Russian sauce</p>
+          <div class="menu-price">R50</div>
+          <button class="btn btn-order mt-3" onclick="addToOrder('Sandwich + Chips + Russian', 'R50')">Order Now</button>
+        </div>
+      </div>
+    </div>
+    <div style="text-align: center; margin: 30px 0;">
+      <a href="menu.html" class="btn btn-order">
+        <i class="fas fa-list"></i> View Full Menu
+      </a>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><i class="fas fa-utensils"></i> KotasConnect</h4>
+        <p>Serving authentic South African kotas with passion and pride.</p>
+        <div class="social-links">
+          <a href="#" title="Facebook"><i class="fab fa-facebook"></i></a>
+          <a href="#" title="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" title="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" title="WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a><br>
+        <a href="about.html">About Us</a><br>
+        <a href="gallery.html">Gallery</a><br>
+        <a href="contact.html">Contact</a>
+      </div>
+
+      <div class="footer-section">
+        <h4>Hours</h4>
+        <p>Monday - Friday: 8AM - 8PM<br>
+        Saturday: 10AM - 9PM<br>
+        Sunday: 10AM - 8PM</p>
+      </div>
+
+      <div class="footer-section">
+        <h4>Contact Info</h4>
+        <p><i class="fas fa-phone"></i> 082 555 1234</p>
+        <p><i class="fas fa-envelope"></i> info@kotasconnect.co.za</p>
+        <p><i class="fas fa-map-marker-alt"></i> Downtown, City Center</p>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 KotasConnect. All rights reserved. | Made with <i class="fas fa-heart" style="color: var(--accent-color);"></i> by Copilot</p>
+    </div>
+  </footer>
+
+  <!-- Bootstrap 5 JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+
+</html>

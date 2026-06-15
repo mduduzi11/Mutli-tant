@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Contact & Order - KotasConnect</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root { --primary-color: #00008b; --accent-color: #ffd700; --dark-bg: rgba(0, 0, 139, 0.9); --light-text: #ffffff; }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      background-image: url("Background 1.jpg");
+      background-attachment: fixed;
+      background-size: cover;
+      font-family: 'Poppins', sans-serif;
+    }
+    body::before { content: ''; position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(0, 0, 0, 0.3); pointer-events: none; z-index: -1; }
+    .navbar-custom { background: linear-gradient(90deg, var(--primary-color) 0%, rgba(0, 0, 139, 0.8) 100%); box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3); border-bottom: 3px solid var(--accent-color); }
+    .navbar-custom .navbar-brand { font-size: 1.8rem; font-weight: 800; color: var(--accent-color) !important; text-transform: uppercase; letter-spacing: 2px; }
+    .navbar-custom .nav-link { color: var(--light-text) !important; font-weight: 600; margin: 0 10px; transition: all 0.3s ease; }
+    .navbar-custom .nav-link:hover { color: var(--accent-color) !important; }
+    .navbar-custom .nav-link.active { color: var(--accent-color) !important; }
+    .page-title { color: var(--accent-color); font-size: 2.8rem; font-weight: 800; text-align: center; margin: 50px 0 40px; text-transform: uppercase; letter-spacing: 1px; position: relative; }
+    .page-title::after { content: ''; position: absolute; bottom: -15px; left: 50%; transform: translateX(-50%); width: 150px; height: 4px; background: linear-gradient(90deg, transparent, var(--accent-color), transparent); }
+    .contact-container { max-width: 1000px; margin: 0 auto; padding: 40px 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+    .contact-info { background: rgba(0, 0, 139, 0.85); padding: 40px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); border-left: 5px solid var(--accent-color); }
+    .contact-info h2 { color: var(--accent-color); font-size: 2rem; font-weight: 700; margin-bottom: 30px; text-transform: uppercase; }
+    .contact-item { margin-bottom: 30px; }
+    .contact-item i { font-size: 1.5rem; color: var(--accent-color); margin-right: 15px; }
+    .contact-item h3 { color: var(--light-text); font-size: 1.2rem; font-weight: 700; margin-bottom: 10px; display: inline-block; }
+    .contact-item p { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; line-height: 1.6; margin-left: 45px; }
+    .contact-item a { color: var(--accent-color); text-decoration: none; font-weight: 600; }
+    .contact-item a:hover { text-decoration: underline; }
+    .contact-form { background: rgba(0, 0, 139, 0.85); padding: 40px; border-radius: 15px; box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3); border-right: 5px solid var(--accent-color); }
+    .contact-form h2 { color: var(--accent-color); font-size: 2rem; font-weight: 700; margin-bottom: 30px; text-transform: uppercase; }
+    .form-group { margin-bottom: 20px; }
+    .form-group label { color: var(--accent-color); font-weight: 700; margin-bottom: 10px; }
+    .form-group input, .form-group textarea { background: rgba(255, 255, 255, 0.1); border: 2px solid var(--accent-color); color: var(--light-text); padding: 12px; border-radius: 8px; font-size: 0.95rem; font-family: 'Poppins', sans-serif; transition: all 0.3s ease; }
+    .form-group input::placeholder, .form-group textarea::placeholder { color: rgba(255, 255, 255, 0.5); }
+    .form-group input:focus, .form-group textarea:focus { outline: none; background: rgba(255, 255, 255, 0.15); box-shadow: 0 0 10px rgba(255, 215, 0, 0.3); }
+    .submit-btn { background: linear-gradient(135deg, var(--accent-color), #ffed4e); color: var(--primary-color); border: none; padding: 15px 40px; font-weight: 700; border-radius: 25px; transition: all 0.3s ease; font-size: 1rem; cursor: pointer; text-transform: uppercase; letter-spacing: 1px; }
+    .submit-btn:hover { transform: scale(1.05); box-shadow: 0 6px 16px rgba(255, 215, 0, 0.5); }
+    footer { background: var(--dark-bg); color: var(--light-text); padding: 40px 20px 20px; border-top: 3px solid var(--accent-color); margin-top: 60px; }
+    .footer-content { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; max-width: 1200px; margin: 0 auto 30px; padding-bottom: 30px; }
+    .footer-section h4 { color: var(--accent-color); font-weight: 700; margin-bottom: 15px; text-transform: uppercase; }
+    .footer-section p, .footer-section a { color: rgba(255, 255, 255, 0.8); font-size: 0.95rem; text-decoration: none; }
+    .footer-section a:hover { color: var(--accent-color); }
+    .social-links { display: flex; gap: 15px; }
+    .social-links a { display: inline-flex; align-items: center; justify-content: center; width: 40px; height: 40px; background: rgba(255, 215, 0, 0.1); border: 2px solid var(--accent-color); border-radius: 50%; color: var(--accent-color); transition: all 0.3s ease; }
+    .social-links a:hover { background: var(--accent-color); color: var(--primary-color); transform: scale(1.1); }
+    .footer-bottom { text-align: center; color: rgba(255, 255, 255, 0.7); font-size: 0.9rem; margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255, 215, 0, 0.3); }
+    @media (max-width: 768px) { .page-title { font-size: 2rem; } .contact-container { grid-template-columns: 1fr; gap: 30px; } .contact-form { border-right: none; border-bottom: 5px solid var(--accent-color); } }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid px-4">
+      <a class="navbar-brand" href="index.html"><i class="fas fa-utensils"></i> KotasConnect</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="menu.html">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="about.html">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="gallery.html">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link active" href="contact.html">Contact & Order</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <h1 class="page-title">Contact & Order</h1>
+
+  <section class="contact-container">
+    <div class="contact-info">
+      <h2><i class="fas fa-info-circle"></i> Contact Info</h2>
+      
+      <div class="contact-item">
+        <i class="fas fa-phone"></i>
+        <h3>Phone</h3>
+        <p><a href="tel:0825551234">082 555 1234</a></p>
+        <p>Available: Mon-Sun, 8AM - 8PM</p>
+      </div>
+
+      <div class="contact-item">
+        <i class="fas fa-envelope"></i>
+        <h3>Email</h3>
+        <p><a href="mailto:info@kotasconnect.co.za">info@kotasconnect.co.za</a></p>
+        <p>We'll respond within 24 hours</p>
+      </div>
+
+      <div class="contact-item">
+        <i class="fas fa-map-marker-alt"></i>
+        <h3>Location</h3>
+        <p>Downtown, City Center</p>
+        <p>Main Street, Next to Central Market</p>
+      </div>
+
+      <div class="contact-item">
+        <i class="fas fa-clock"></i>
+        <h3>Hours</h3>
+        <p><strong>Monday - Friday:</strong> 8AM - 8PM</p>
+        <p><strong>Saturday:</strong> 10AM - 9PM</p>
+        <p><strong>Sunday:</strong> 10AM - 8PM</p>
+      </div>
+
+      <div class="contact-item">
+        <i class="fas fa-whatsapp"></i>
+        <h3>WhatsApp</h3>
+        <p><a href="https://wa.me/27825551234" target="_blank">Chat with us on WhatsApp</a></p>
+        <p>Quick orders and inquiries</p>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h2><i class="fas fa-envelope"></i> Send Message</h2>
+      <form id="contactForm" onsubmit="handleFormSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name</label>
+          <input type="text" id="name" name="name" placeholder="Your Name" required>
+        </div>
+
+        <div class="form-group">
+          <label for="email">Email</label>
+          <input type="email" id="email" name="email" placeholder="your@email.com" required>
+        </div>
+
+        <div class="form-group">
+          <label for="phone">Phone</label>
+          <input type="tel" id="phone" name="phone" placeholder="082 XXX XXXX" required>
+        </div>
+
+        <div class="form-group">
+          <label for="subject">Subject</label>
+          <input type="text" id="subject" name="subject" placeholder="Order / Inquiry / Feedback" required>
+        </div>
+
+        <div class="form-group">
+          <label for="message">Message</label>
+          <textarea id="message" name="message" rows="5" placeholder="Tell us what you need..." required></textarea>
+        </div>
+
+        <button type="submit" class="submit-btn"><i class="fas fa-paper-plane"></i> Send Message</button>
+      </form>
+    </div>
+  </section>
+
+  <footer>
+    <div class="footer-content">
+      <div class="footer-section">
+        <h4><i class="fas fa-utensils"></i> KotasConnect</h4>
+        <p>Authentic South African kotas with passion.</p>
+        <div class="social-links">
+          <a href="#"><i class="fab fa-facebook"></i></a>
+          <a href="#"><i class="fab fa-instagram"></i></a>
+          <a href="#"><i class="fab fa-twitter"></i></a>
+          <a href="#"><i class="fab fa-whatsapp"></i></a>
+        </div>
+      </div>
+      <div class="footer-section">
+        <h4>Quick Links</h4>
+        <a href="menu.html">Menu</a><br>
+        <a href="about.html">About Us</a><br>
+        <a href="gallery.html">Gallery</a><br>
+        <a href="contact.html">Contact</a>
+      </div>
+      <div class="footer-section">
+        <h4>Hours</h4>
+        <p>Mon-Fri: 8AM - 8PM<br>Sat: 10AM - 9PM<br>Sun: 10AM - 8PM</p>
+      </div>
+      <div class="footer-section">
+        <h4>Contact</h4>
+        <p><i class="fas fa-phone"></i> 082 555 1234</p>
+        <p><i class="fas fa-envelope"></i> info@kotasconnect.co.za</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 KotasConnect. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

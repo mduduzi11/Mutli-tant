@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>KotaPlace Storefront</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #667eea;
+      --secondary: #764ba2;
+      --accent: #ffd700;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Poppins', sans-serif;
+      background: #f8f9fa;
+    }
+
+    .navbar-custom {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--secondary) 100%);
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+    }
+
+    .navbar-custom .navbar-brand {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: white !important;
+      text-transform: uppercase;
+    }
+
+    .navbar-custom .nav-link {
+      color: rgba(255, 255, 255, 0.9) !important;
+      font-weight: 600;
+      margin: 0 10px;
+      transition: all 0.3s ease;
+    }
+
+    .navbar-custom .nav-link:hover {
+      color: var(--accent) !important;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, var(--primary) 0%, var(--secondary) 100%);
+      color: white;
+      padding: 80px 20px;
+      text-align: center;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      opacity: 0.95;
+      margin-bottom: 30px;
+    }
+
+    .business-card {
+      background: white;
+      padding: 30px;
+      border-radius: 15px;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      margin: 20px;
+      text-align: center;
+    }
+
+    .business-info {
+      color: #333;
+    }
+
+    .business-info h2 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 15px;
+    }
+
+    .menu-items {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 30px;
+      padding: 40px 20px;
+      max-width: 1200px;
+      margin: 0 auto;
+    }
+
+    .menu-card {
+      background: white;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+      transition: all 0.3s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-10px);
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+    }
+
+    .menu-card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+
+    .menu-card-content {
+      padding: 20px;
+    }
+
+    .menu-card-content h3 {
+      color: var(--primary);
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .menu-card-content p {
+      color: #666;
+      font-size: 0.9rem;
+      margin-bottom: 15px;
+    }
+
+    .price {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white;
+      padding: 10px 20px;
+      border-radius: 20px;
+      font-weight: 700;
+      display: inline-block;
+      margin-bottom: 15px;
+    }
+
+    .btn-order {
+      background: linear-gradient(135deg, var(--primary), var(--secondary));
+      color: white !important;
+      border: none;
+      padding: 10px 25px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: all 0.3s ease;
+      text-decoration: none;
+    }
+
+    .btn-order:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 8px 20px rgba(102, 126, 234, 0.3);
+    }
+
+    .section-title {
+      font-size: 2.5rem;
+      font-weight: 800;
+      text-align: center;
+      margin: 50px 0;
+      color: var(--primary);
+    }
+
+    footer {
+      background: var(--secondary);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+    }
+
+    .footer-links {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 30px;
+      max-width: 1200px;
+      margin: 0 auto 30px;
+      text-align: left;
+    }
+
+    .footer-links h4 {
+      color: var(--accent);
+      margin-bottom: 15px;
+      font-weight: 700;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      transition: color 0.3s ease;
+    }
+
+    .footer-links a:hover {
+      color: var(--accent);
+    }
+
+    .demo-badge {
+      position: fixed;
+      top: 20px;
+      right: 20px;
+      background: var(--accent);
+      color: var(--primary);
+      padding: 15px 25px;
+      border-radius: 50px;
+      font-weight: 700;
+      z-index: 1000;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 { font-size: 2rem; }
+      .section-title { font-size: 1.8rem; }
+      .menu-items { gap: 20px; }
+    }
+  </style>
+</head>
+<body>
+  <!-- DEMO BADGE -->
+  <div class="demo-badge"><i class="fas fa-star"></i> Multi-Tenant Demo</div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+    <div class="container-fluid">
+      <a class="navbar-brand" href="#">🌟 KotaPlace</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item"><a class="nav-link" href="#menu">Menu</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item"><a class="nav-link" href="business-dashboard.html">← Back to Dashboard</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- HERO SECTION -->
+  <section class="hero">
+    <h1>Welcome to KotaPlace</h1>
+    <p>Fresh & Delicious Kotas Made Daily</p>
+    <p>📍 Downtown, City Center | 📞 082 555 1234</p>
+    <button class="btn-order">Order Now</button>
+  </section>
+
+  <!-- ABOUT SECTION -->
+  <section id="about" style="background: white; padding: 40px 20px; text-align: center;">
+    <div style="max-width: 800px; margin: 0 auto;">
+      <h2 style="color: #667eea; font-weight: 700; margin-bottom: 20px;">About KotaPlace</h2>
+      <p style="color: #666; font-size: 1.05rem; line-height: 1.8;">
+        Welcome to KotaPlace, your go-to spot for authentic South African kotas. 
+        We've been serving fresh, delicious meals since 2015. Every kota is prepared with 
+        care using only the finest ingredients. Come experience the taste that keeps customers coming back!
+      </p>
+    </div>
+  </section>
+
+  <!-- MENU SECTION -->
+  <section id="menu">
+    <h2 class="section-title">Our Menu</h2>
+    <div class="menu-items">
+      <!-- Menu Item 1 -->
+      <div class="menu-card">
+        <img src="Kota 1.jpg" alt="Classic Kota">
+        <div class="menu-card-content">
+          <h3>Classic Kota</h3>
+          <p>Fresh bread with chips and your choice of meat</p>
+          <div class="price">R30</div>
+          <button class="btn-order" onclick="addToOrder('Classic Kota', 'R30')">Order Now</button>
+        </div>
+      </div>
+
+      <!-- Menu Item 2 -->
+      <div class="menu-card">
+        <img src="Kota 2.jpg" alt="Kota with Egg">
+        <div class="menu-card-content">
+          <h3>Kota with Egg</h3>
+          <p>Classic kota enhanced with a fresh fried egg</p>
+          <div class="price">R40</div>
+          <button class="btn-order" onclick="addToOrder('Kota with Egg', 'R40')">Order Now</button>
+        </div>
+      </div>
+
+      <!-- Menu Item 3 -->
+      <div class="menu-card">
+        <img src="Kota 3.jpg" alt="Premium Russian">
+        <div class="menu-card-content">
+          <h3>Premium Russian Kota</h3>
+          <p>Our signature with creamy Russian mayo sauce</p>
+          <div class="price">R50</div>
+          <button class="btn-order" onclick="addToOrder('Premium Russian Kota', 'R50')">Order Now</button>
+        </div>
+      </div>
+
+      <!-- Menu Item 4 -->
+      <div class="menu-card">
+        <img src="Kota 4.jpg" alt="Chips Small">
+        <div class="menu-card-content">
+          <h3>Chips - Small</h3>
+          <p>Crispy golden chips perfect as a side</p>
+          <div class="price">R20</div>
+          <button class="btn-order" onclick="addToOrder('Chips - Small', 'R20')">Order Now</button>
+        </div>
+      </div>
+
+      <!-- Menu Item 5 -->
+      <div class="menu-card">
+        <img src="Kota 5.jpg" alt="Chips Medium">
+        <div class="menu-card-content">
+          <h3>Chips - Medium</h3>
+          <p>More generous helping of fresh fried chips</p>
+          <div class="price">R30</div>
+          <button class="btn-order" onclick="addToOrder('Chips - Medium', 'R30')">Order Now</button>
+        </div>
+      </div>
+
+      <!-- Menu Item 6 -->
+      <div class="menu-card">
+        <img src="Chips 3.jpg" alt="Chips Large">
+        <div class="menu-card-content">
+          <h3>Chips - Large</h3>
+          <p>Share size portion of delicious chips</p>
+          <div class="price">R40</div>
+          <button class="btn-order" onclick="addToOrder('Chips - Large', 'R40')">Order Now</button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT SECTION -->
+  <section id="contact" style="background: white; padding: 40px 20px;">
+    <div style="max-width: 800px; margin: 0 auto; text-align: center;">
+      <h2 style="color: #667eea; font-weight: 700; margin-bottom: 30px;">Get in Touch</h2>
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px;">
+        <div>
+          <h4 style="color: #667eea; margin-bottom: 10px;">📞 Call Us</h4>
+          <p style="color: #666;">082 555 1234</p>
+        </div>
+        <div>
+          <h4 style="color: #667eea; margin-bottom: 10px;">📍 Location</h4>
+          <p style="color: #666;">Downtown, City Center</p>
+        </div>
+        <div>
+          <h4 style="color: #667eea; margin-bottom: 10px;">⏰ Hours</h4>
+          <p style="color: #666;">8AM - 8PM Daily</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-links">
+      <div>
+        <h4>KotaPlace</h4>
+        <p>Authentic South African kotas with passion</p>
+      </div>
+      <div>
+        <h4>Quick Links</h4>
+        <a href="#menu">Menu</a><br>
+        <a href="#about">About</a><br>
+        <a href="#contact">Contact</a>
+      </div>
+      <div>
+        <h4>Follow Us</h4>
+        <a href="#"><i class="fab fa-facebook"></i> Facebook</a><br>
+        <a href="#"><i class="fab fa-instagram"></i> Instagram</a><br>
+        <a href="#"><i class="fab fa-whatsapp"></i> WhatsApp</a>
+      </div>
+    </div>
+    <p>&copy; 2026 KotaPlace. All rights reserved. | <strong>Powered by KotaConnect Platform</strong></p>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    function addToOrder(item, price) {
+      alert(`✅ ${item} (${price}) added to your order!`);
+    }
+  </script>
+</body>
+</html>
